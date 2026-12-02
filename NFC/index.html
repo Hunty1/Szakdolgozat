@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFC Chip Interaktív felfedező modul</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/NFCICO.ico" type="image/x-icon">
+    
+</head>
+<body>
+    
+    <style>
+            @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600&display=swap');
+          body {
+          font-family: 'Rajdhani', sans-serif;
+          letter-spacing:1px;  
+    background-color: #060913;
+    background-image: radial-gradient(
+        circle at 50% 40%, 
+        #111b2e 0%, 
+        #060913 70%
+        
+    );
+   
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+}
+           .container{ 
+            color:white;
+            position:absolute;
+            right: clamp(20px, 11vw, 180px);
+            bottom: clamp(24px, 25vh, 225px);
+            box-sizing: border-box;
+            max-width: min(390px, calc(100vw - 40px));
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            font-family:sans-serif;
+            border-radius: 10px;
+            padding: 16px;
+            background-color: #060913; 
+            background-image: radial-gradient(
+            circle at 30% 80%, 
+             #111b2e 0%, 
+              #060913 70%
+    );
+           } 
+            .racsok {
+    position: absolute;
+    top: 250px;
+    left: 35%;
+    width: 30%;
+    height: 65vh; 
+    background-image: 
+    linear-gradient(to right, rgba(0, 240, 255, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.3) 1px, transparent 1px);       
+    background-size: 50px 50px; 
+    transform: perspective(600px) rotateX(75deg);
+    pointer-events: none; 
+    z-index: -1;
+  
+
+     
+}
+
+
+.korok-viewport {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 600px;
+    transform: translate(-50%, -50%) scale(var(--sphere-scale, 1));
+    transform-origin: center;
+    pointer-events: none;
+}
+
+.körök {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 600px;
+    perspective: 10000px;
+    transform-style: preserve-3d;
+    transform: translate(-50%, -50%) rotateX(75deg);
+    animation: rotateSphere 50s linear infinite;
+    pointer-events: none;
+}
+
+
+
+
+.körök #kör1 {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(300px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör2 {
+    position: absolute;
+    width: 94px;
+    height: 94px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(296px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör3 {
+    position: absolute;
+    width: 186px;
+    height: 186px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(285px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör4 {
+    position: absolute;
+    width: 272px;
+    height: 272px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(267px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör5 {
+    position: absolute;
+    width: 352px;
+    height: 352px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(243px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör6 {
+    position: absolute;
+    width: 424px;
+    height: 424px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(212px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör7 {
+    position: absolute;
+    width: 486px;
+    height: 486px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(176px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör8 {
+    position: absolute;
+    width: 534px;
+    height: 534px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(136px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör9 {
+    position: absolute;
+    width: 570px;
+    height: 570px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(93px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör10 {
+    position: absolute;
+    width: 592px;
+    height: 592px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(47px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+
+.körök #kör11 {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(0px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+
+.körök #kör12 {
+    position: absolute;
+    width: 592px;
+    height: 592px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(-47px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör13 {
+    position: absolute;
+    width: 570px;
+    height: 570px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(-93px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör14 {
+    position: absolute;
+    width: 534px;
+    height: 534px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(-136px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör15 {
+    position: absolute;
+    width: 486px;
+    height: 486px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(-176px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör16 {
+    position: absolute;
+    width: 424px;
+    height: 424px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(-212px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör17 {
+    position: absolute;
+    width: 352px;
+    height: 352px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(-243px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör18 {
+    position: absolute;
+    width: 272px;
+    height: 272px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(-267px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör19 {
+    position: absolute;
+    width: 186px;
+    height: 186px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(-285px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör20 {
+    position: absolute;
+    width: 94px;
+    height: 94px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(-296px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+.körök #kör21 {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    border: 2px dashed rgba(0, 255, 255, 0.5);
+    z-index: 1;
+    transform: translate(-50%, -50%) translateZ(-300px);
+    opacity: 0,5;
+    pointer-events: none;
+}
+
+@keyframes rotateSphere {
+    0% {
+      transform: translate(-50%, -50%) rotateX(75deg) rotateZ(0deg);
+    }
+    100% {
+      transform: translate(-50%, -50%) rotateX(75deg) rotateZ(360deg);
+    }
+}
+.page-title {
+    position: absolute;
+    top: clamp(24px, 29vh, 270px);
+    left: clamp(20px, 4.7vw, 76px);
+    z-index: 2;
+    margin: 0;
+    color: lightgray;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    line-height: 1.12;
+}
+.page-subtitle {
+    position: absolute;
+    top: calc(clamp(24px, 29vh, 270px) + clamp(82px, 8.5vw, 100px));
+    left: clamp(20px, 4.7vw, 76px);
+    z-index: 2;
+    margin: 0;
+    color: #333333;
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+}
+.container table {
+    border-collapse: collapse;
+    font-size: clamp(0.75rem, 1vw, 0.9rem);
+    letter-spacing: 0.04em;
+}
+.container td {
+    padding: 2px 6px;
+}
+.explode-button {
+    position: fixed;
+    bottom: clamp(16px, 4vh, 36px);
+    left: 50%;
+    z-index: 10;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    border: 1px solid rgba(0, 240, 255, 0.5);
+    border-radius: 8px;
+    background: #060913;
+    color: lightgray;
+    font: 600 16px 'Rajdhani', sans-serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+.measurement {
+    position: absolute;
+    top: 38%;
+    left: min(calc(50% + 300px), calc(100% - clamp(110px, 12vw, 180px) - 12px));
+    z-index: 2;
+    width: clamp(110px, 12vw, 180px);
+    height: 64px;
+    pointer-events: none;
+}
+.measurement svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.measurement path {
+    fill: none;
+    stroke: rgba(0, 255, 255, 0.5);
+    stroke-dasharray: 3 3;
+}
+.measurement text {
+    fill: rgba(0, 255, 255, 0.65);
+    font: 14px 'Rajdhani', sans-serif;
+}
+@media (max-width: 700px) {
+    .page-title {
+        top: 20px;
+        left: 20px;
+        font-size: clamp(1.7rem, 8vw, 2.2rem);
+    }
+    .page-subtitle {
+        top: 104px;
+        left: 20px;
+        max-width: calc(100vw - 40px);
+        font-size: clamp(0.9rem, 4vw, 1.1rem);
+    }
+    .container {
+        right: 12px;
+        bottom: 96px;
+        left: 12px;
+        max-width: none;
+        padding: 10px 12px;
+    }
+    .container table {
+        width: 100%;
+        font-size: clamp(0.7rem, 3.2vw, 0.85rem);
+    }
+    .container td {
+        padding: 2px 4px;
+    }
+    .container td:last-child {
+        overflow-wrap: anywhere;
+    }
+    .measurement {
+        top: 32%;
+    }
+    
+}
+.monitor {
+  position: absolute;
+  top: 100px;
+  right: 50px;
+  width: 300px;
+  height: 280px;
+  border: 2px solid #00f0ff;
+  border-radius: 25px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+  overflow: hidden;
+  display:none;
+}
+
+
+
+.leiras {
+  position: absolute;
+  bottom: 40px;
+  left: 50px;
+  width: 320px;
+  min-height: 260px;
+  border: 2px solid #00f0ff;
+  border-radius: 25px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+  padding: 15px;
+  box-sizing: border-box;
+  display:none;
+}
+.monitor1 {
+  position: absolute;
+  top: 100px;
+  right: 50px;
+  width: 300px;
+  height: 280px;
+  border: 2px solid #00f0ff;
+  border-radius: 25px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+  overflow: hidden;
+  display:none;
+}
+
+.leiras1 {
+  position: absolute;
+  bottom: 40px;
+  left: 50px;
+  width: 320px;
+  min-height: 260px;
+  border: 2px solid #00f0ff;
+  border-radius: 25px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+  padding: 15px;
+  box-sizing: border-box;
+  display:none;
+}
+
+.monitor2 {
+  position: absolute;
+  top: 100px;
+  right: 50px;
+  width: 300px;
+  height: 280px;
+  border: 2px solid #00f0ff;
+  border-radius: 25px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+  overflow: hidden;
+  display:none;
+}
+
+.leiras2 {
+  position: absolute;
+  bottom: 40px;
+  left: 50px;
+  width: 320px;
+  min-height: 260px;
+  border: 2px solid #00f0ff;
+  border-radius: 25px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+  padding: 15px;
+  box-sizing: border-box;
+  display:none;
+}
+
+.monitor3 {
+  position: absolute;
+  top: 100px;
+  right: 50px;
+  width: 300px;
+  height: 280px;
+  border: 2px solid #00f0ff;
+  border-radius: 25px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+  overflow: hidden;
+  display:none;
+}
+
+.leiras3 {
+  position: absolute;
+  bottom: 40px;
+  left: 50px;
+  width: 320px;
+  min-height: 260px;
+  border: 2px solid #00f0ff;
+  border-radius: 25px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+  padding: 15px;
+  box-sizing: border-box;
+  display:none;
+}
+
+.monitor4 {
+  position: absolute;
+  top: 100px;
+  right: 50px;
+  width: 300px;
+  height: 280px;
+  border: 2px solid #00f0ff;
+  border-radius: 25px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+  overflow: hidden;
+  display:none;
+}
+
+.leiras4 {
+  position: absolute;
+  bottom: 40px;
+  left: 50px;
+  width: 320px;
+  min-height: 260px;
+  border: 2px solid #00f0ff;
+  border-radius: 25px;
+  background: rgba(0, 15, 25, 0.7);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.1);
+  padding: 15px;
+  box-sizing: border-box;
+  display:none;
+}
+
+    .szkenner-vonal {
+  position: absolute;
+  left:5%;
+  width: 90%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #00f0ff, transparent);
+  box-shadow: 0 0 12px 2px rgba(0, 240, 255, 0.7);
+  pointer-events: none;
+  z-index: 10;          
+  animation: pasztazas 3s ease-in-out infinite;
+}
+
+ .gepel-burok {
+    display: inline-block;
+    text-align: left;
+  }
+
+  .typewriter {
+    display: block; 
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid transparent; 
+    width: 0; 
+  }
+
+  #monitorszoveg {
+    animation: 
+      gepel 1.2s steps(11) forwards,
+      blink 0.75s step-end infinite;
+  }
+
+  #szoveg1 {
+    animation: 
+      gepel 0.8s steps(14) 0s forwards,
+      kurzor 0.8s step-end 0s forwards;
+  }
+
+  #szoveg2 {
+    animation: 
+      gepel 0.8s steps(11) 0.8s forwards,
+      kurzor 0.8s step-end 0.8s forwards;
+  }
+
+  #szoveg3 {
+    animation: 
+      gepel 1.2s steps(31) 1.6s forwards,
+      kurzor 1.2s step-end 1.6s forwards;
+  }
+
+  #szoveg4 {
+    animation: 
+      gepel 1.0s steps(25) 2.8s forwards,
+      kurzor 1.0s step-end 2.8s forwards;
+  }
+
+  #szoveg5 {
+    animation: 
+      gepel 1.2s steps(35) 3.8s forwards,
+      kurzor 1.2s step-end 3.8s forwards;
+  }
+
+  #szoveg6 {
+    animation: 
+      gepel 1.2s steps(34) 5.0s forwards,
+      kurzorVegleges 0.7s step-end 5.0s infinite;
+  }
+
+  @keyframes gepel {
+    from { width: 0%; }
+    to   { width: 100%; }
+  }
+
+  @keyframes kurzor {
+    0%, 99% { border-right-color: #00f0ff; }
+    100%    { border-right-color: transparent; }
+  }
+
+  @keyframes kurzorVegleges {
+    50% { border-right-color: #00f0ff; }
+  }
+
+  @keyframes blink {
+    50% { border-color: #00f0ff; }
+  }
+
+  @keyframes pasztazas {
+    0%   { top: 0%;  opacity: 0.3; }
+    100% { top: 82%; opacity: 0.3; }
+  }
+
+  .leiras p {
+    color: #00f0ff;
+    margin: 0px;
+  }
+  .gombok{
+    display:none;
+  }
+
+  .gombok.is-open {
+    display: flex;
+    z-index: 11;
+  }
+
+  .gepel-burok p {
+    color: #00f0ff;
+    font-size:13px;
+  }
+
+  .scene-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (max-width: 700px) {
+    html {
+      overflow: hidden;
+    }
+
+    html.can-scroll {
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: visible;
+    }
+
+    body.analysis-panel-open {
+      min-height: 1360px;
+    }
+
+    .scene-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: pan-y !important;
+    }
+
+    .korok-viewport {
+      position: fixed;
+      left: 50vw;
+    }
+
+    .page-title {
+      top: 16px;
+      left: 16px;
+      font-size: clamp(1.7rem, 8vw, 2.1rem);
+    }
+
+    .page-subtitle {
+      top: 91px;
+      left: 16px;
+      max-width: calc(100vw - 32px);
+      font-size: clamp(0.9rem, 4vw, 1.05rem);
+    }
+
+    .container {
+      top: 132px;
+      right: 12px;
+      bottom: auto;
+      left: 12px;
+      max-width: none;
+      padding: 9px 10px;
+      z-index: 2;
+    }
+
+    .container table {
+      width: 100%;
+      font-size: clamp(0.72rem, 3.2vw, 0.84rem);
+    }
+
+    .container td {
+      padding: 2px 4px;
+    }
+
+    .container td:last-child {
+      overflow-wrap: anywhere;
+    }
+
+    .measurement {
+      top: 34%;
+      left: auto;
+      right: 8px;
+      width: 92px;
+      opacity: 0.7;
+    }
+
+    .explode-button {
+      position: absolute;
+      top: min(580px, calc(100vh - 60px));
+      bottom: auto;
+      min-height: 44px;
+      padding: 8px 22px;
+      z-index: 12;
+    }
+
+    .gombok.is-open {
+      position: absolute !important;
+      top: min(660px, calc(100vh - 220px)) !important;
+      right: 24px !important;
+      bottom: auto !important;
+      left: 24px !important;
+      z-index: 11;
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px !important;
+      width: auto !important;
+      padding: 10px;
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 12px;
+      background: #060913;
+      box-sizing: border-box;
+    }
+
+    body.parts-menu-open .explode-button {
+      top: calc(min(660px, calc(100vh - 220px)) + 164px);
+    }
+
+    .gombok button {
+      width: 100% !important;
+      min-height: 42px;
+      padding: 8px 6px !important;
+      font: 600 clamp(0.72rem, 3.2vw, 0.88rem) 'Rajdhani', sans-serif !important;
+      line-height: 1.1;
+    }
+
+    .monitor,
+    .monitor1,
+    .monitor2,
+    .monitor3,
+    .monitor4 {
+      position: absolute;
+      top: 840px;
+      right: 24px;
+      left: 24px;
+      width: auto;
+      height: 190px;
+      border-radius: 16px;
+      z-index: 4;
+      background: rgba(6, 9, 19, 0.98);
+    }
+
+    .monitor model-viewer,
+    .monitor1 model-viewer,
+    .monitor2 model-viewer,
+    .monitor3 model-viewer,
+    .monitor4 model-viewer {
+      top: -38px !important;
+      left: 50% !important;
+      width: min(100%, 260px) !important;
+      height: 210px !important;
+      transform: translateX(-50%);
+    }
+
+    .monitor hr,
+    .monitor1 hr,
+    .monitor2 hr,
+    .monitor3 hr,
+    .monitor4 hr {
+      top: auto;
+      bottom: 60px;
+      width: 100% !important;
+      margin: 0 !important;
+    }
+
+    .monitor .gepel-burok,
+    .monitor1 .gepel-burok,
+    .monitor2 .gepel-burok,
+    .monitor3 .gepel-burok,
+    .monitor4 .gepel-burok {
+      top: auto !important;
+      right: 8px;
+      bottom: 5px;
+      left: 8px !important;
+      text-align: center;
+    }
+
+    .monitor h2,
+    .monitor1 h2,
+    .monitor2 h2,
+    .monitor3 h2,
+    .monitor4 h2 {
+      font-size: 1.15rem;
+    }
+
+    .leiras,
+    .leiras1,
+    .leiras2,
+    .leiras3,
+    .leiras4 {
+      position: absolute;
+      top: 1055px;
+      right: 24px;
+      bottom: auto;
+      left: 24px;
+      width: auto;
+      min-height: 0;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 12px !important;
+      border-radius: 16px;
+      z-index: 5;
+      box-sizing: border-box;
+      background: rgba(6, 9, 19, 0.98);
+    }
+
+    body.parts-menu-open .leiras,
+    body.parts-menu-open .leiras1,
+    body.parts-menu-open .leiras2,
+    body.parts-menu-open .leiras3,
+    body.parts-menu-open .leiras4 {
+      top: 1055px;
+      max-height: 280px;
+    }
+
+    .leiras p,
+    .leiras1 p,
+    .leiras2 p,
+    .leiras3 p,
+    .leiras4 p {
+      font-size: 0.84rem;
+      line-height: 1.3;
+    }
+
+    .credit {
+      display: none;
+    }
+  }
+
+  @media (max-width: 700px) and (max-height: 500px) {
+    body.analysis-panel-open {
+      min-height: 1420px;
+    }
+
+    .page-title {
+      top: 10px;
+      font-size: 1.5rem;
+    }
+
+    .page-subtitle {
+      top: 67px;
+    }
+
+    .container {
+      top: 102px;
+    }
+
+    .monitor,
+    .monitor1,
+    .monitor2,
+    .monitor3,
+    .monitor4 {
+      top: 990px;
+      height: 150px;
+    }
+
+    .leiras,
+    .leiras1,
+    .leiras2,
+    .leiras3,
+    .leiras4 {
+      top: 1150px;
+      max-height: 240px;
+    }
+
+    body.parts-menu-open .leiras,
+    body.parts-menu-open .leiras1,
+    body.parts-menu-open .leiras2,
+    body.parts-menu-open .leiras3,
+    body.parts-menu-open .leiras4 {
+      top: 1150px;
+      max-height: 240px;
+    }
+  }
+
+</style>
+
+<div class="gombok" style="flex-direction: column; align-items: left; gap: 10px; width:300px; position: absolute; top: 30%; left: 25%;">
+    <button onclick="kezelofelulet4()" style="width: 120px; background-color:transparent; border: 1px solid #00f0ff; border-radius: 10px; padding: 8px;color: white; font-size: 14px; cursor: pointer;">Érintkezőlemez<br></button>
+    <button onclick="kezelofelulet3()" style="width: 120px; background-color:transparent; border: 1px solid #00f0ff; border-radius: 10px; padding: 8px;color: white; font-size: 14px; cursor: pointer;">Szilícium Chip<br></button>
+      <button onclick="kezelofelulet2()" style="width: 130px; background-color:transparent; border: 1px solid #00f0ff; border-radius: 10px; padding: 8px;color: white; font-size: 14px; cursor: pointer;">Antenna Tekercs<br></button>
+      <button onclick="kezelofelulet1()" style="width: 120px; background-color:transparent; border: 1px solid #00f0ff; border-radius: 10px; padding: 8px;color: white; font-size: 14px; cursor: pointer;">Szilikon réteg<br></button>
+    <button onclick="kezelofelulet()" style="width: 120px; background-color:transparent; border: 1px solid #00f0ff; border-radius: 10px; padding: 8px;color: white; font-size: 14px; cursor: pointer;">Alapréteg<br></button>
+    
+  
+    
+    
+</div>
+<h1 class="credit" style="color: rgba(0, 255, 255, 0.65); left:90%; top: 90%; position: absolute; font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; font-size:18px;">Készítette: Kiss Dávid EDG24O</h1>
+<div class="monitor">
+  <div class="szkenner-vonal"></div>
+  <hr style="width: 300px; margin-top: 230px; position: absolute; border-color: rgba(0, 240, 255, 0.5);">
+  <model-viewer src="images/NFCCHIP_BaseLayer.glb" auto-rotate rotation-per-second="60deg" exposure="0.6" style="border: none; width: 300px; height: 300px; top: -40px; position: absolute; filter: drop-shadow(10px 10px 20px rgba(0, 240, 255, 0.5));"></model-viewer>
+  
+  <div class="gepel-burok" style="position: absolute; top: 240px; left: 90px;">
+    <h2 id="monitorszoveg" class="typewriter" style="color: rgb(0, 238, 255); font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; margin: 0;">Alapréteg</h2>
+  </div>
+</div>
+
+<div class="leiras" style="padding: 15px;">
+
+  <div style="text-align: center; margin-bottom: 10px;">
+    <div class="gepel-burok">
+      <h2 id="szoveg1" class="typewriter" style="color: rgba(0, 255, 255, 0.65); margin: 0;">Analizált elem</h2>
+    </div><br>
+    <div class="gepel-burok" style="margin-top: 5px;">
+      <h3 id="szoveg2" class="typewriter" style="color: white; margin: 0; letter-spacing: 1px;">Alapréteg</h3>
+    </div>
+  </div>
+
+  <div class="gepel-burok"><p id="szoveg3" class="typewriter">Funkció: Fizikai tartószerkezet és szigetelés</p></div><br><br>
+
+
+  <div class="gepel-burok"><p id="szoveg5" class="typewriter">Anyag: Rugalmas PET vagy FR4 hordozó.</p></div><br><br>
+
+  <div class="gepel-burok"><p id="szoveg6" class="typewriter">Feladat: Mechanikai stabilitást ad a chipnek.</p></div>
+</div>
+  <div class="monitor1">
+  <div class="szkenner-vonal"></div>
+  <hr style="width: 300px; margin-top: 230px; position: absolute; border-color: rgba(0, 240, 255, 0.5);">
+  <model-viewer src="images/NFCCHIP_Substrate.glb" auto-rotate rotation-per-second="60deg" exposure="0.6" style="border: none; width: 300px; height: 300px; top: -40px; position: absolute; filter: drop-shadow(10px 10px 20px rgba(0, 240, 255, 0.5));"></model-viewer>
+  
+  <div class="gepel-burok" style="position: absolute; top: 240px; left: 70px;">
+    <h2 id="monitorszoveg" class="typewriter" style="color: rgb(0, 238, 255); font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; margin: 0;">Szilikon réteg</h2>
+  </div>
+</div>
+
+<div class="leiras1" style="padding: 15px;">
+  <div style="text-align: center; margin-bottom: 10px;">
+    <div class="gepel-burok">
+      <h2 id="szoveg1" class="typewriter" style="color: rgba(0, 255, 255, 0.65); margin: 0;">Analizált elem</h2>
+    </div><br>
+    <div class="gepel-burok" style="margin-top: 5px;">
+      <h3 id="szoveg2" class="typewriter" style="color: white; margin: 0; letter-spacing: 1px;">Szilikon réteg</h3>
+    </div>
+  </div>
+
+
+  <div class="gepel-burok"><p id="szoveg3" class="typewriter">Funkció: Rugalmas mechanikai védelem és <br> vízszigetelés.</p></div>
+
+  <div class="gepel-burok"><p id="szoveg5" class="typewriter">Anyag: Elasztikus szilikon polimer.</p></div><br>
+
+  <div class="gepel-burok"><p id="szoveg6" class="typewriter">Feladat: Óvja a chipet a töréstől.</p></div>
+</div>
+
+
+ <div class="monitor2">
+  <div class="szkenner-vonal"></div>
+  <hr style="width: 300px; margin-top: 230px; position: absolute; border-color: rgba(0, 240, 255, 0.5);">
+  <model-viewer src="images/NFCCHIP_AntennaCoil.glb" auto-rotate rotation-per-second="60deg" exposure="0.6" style="border: none; width: 300px; height: 300px; top: -40px; position: absolute; filter: drop-shadow(10px 10px 20px rgba(0, 240, 255, 0.5));"></model-viewer>
+  
+  <div class="gepel-burok" style="position: absolute; top: 220px; left: 60px;">
+    <h2 id="monitorszoveg" class="typewriter" style="color: rgb(0, 238, 255); font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; ">Antenna Tekercs</h2>
+  </div>
+</div>
+
+<div class="leiras2" style="padding: 15px;">
+  <div style="text-align: center; margin-bottom: 10px;">
+    <div class="gepel-burok">
+      <h2 id="szoveg1" class="typewriter" style="color: rgba(0, 255, 255, 0.65); margin: 0;">Analizált elem</h2>
+    </div><br>
+    <div class="gepel-burok" style="margin-top: 5px;">
+      <h3 id="szoveg2" class="typewriter" style="color: white; margin: 0; letter-spacing: 1px;">Antenna Tekercs</h3>
+    </div>
+  </div>
+
+
+  <div class="gepel-burok"><p id="szoveg3" class="typewriter">Funkció: Induktív energia és adatátvitel.</p></div>
+
+  <div class="gepel-burok"><p id="szoveg5" class="typewriter">Anyag: Nagy vezetőképességű réz <br>vagy alumínium.</p></div><br>
+
+  <div class="gepel-burok"><p id="szoveg6" class="typewriter">Feladat: 13.56 MHz-es RF jelek vétele<br> és sugárzása.</p></div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="monitor3">
+  <div class="szkenner-vonal"></div>
+  <hr style="width: 300px; margin-top: 230px; position: absolute; border-color: rgba(0, 240, 255, 0.5);">
+  <model-viewer src="images/NFCCHIP_SiliconDie.glb" auto-rotate rotation-per-second="60deg" exposure="0.6" style="border: none; width: 300px; height: 300px; top: -40px; position: absolute; filter: drop-shadow(10px 10px 20px rgba(0, 240, 255, 0.5));"></model-viewer>
+  
+  <div class="gepel-burok" style="position: absolute; top: 220px; left: 65px;">
+    <h2 id="monitorszoveg" class="typewriter" style="color: rgb(0, 238, 255); font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; ">Szilícium Chip</h2>
+  </div>
+</div>
+
+<div class="leiras3" style="padding: 15px;">
+  <div style="text-align: center; margin-bottom: 10px;">
+    <div class="gepel-burok">
+      <h2 id="szoveg1" class="typewriter" style="color: rgba(0, 255, 255, 0.65); margin: 0;">Analizált elem</h2>
+    </div><br>
+    <div class="gepel-burok" style="margin-top: 5px;">
+      <h3 id="szoveg2" class="typewriter" style="color: white; margin: 0; letter-spacing: 1px;">Szilícium Chip</h3>
+    </div>
+  </div>
+
+
+  <div class="gepel-burok"><p id="szoveg3" class="typewriter">Funkció: Adatfeldolgozás, memória<br> és titkosítás.</p></div>
+
+  <div class="gepel-burok"><p id="szoveg5" class="typewriter">Anyag: Nagy tisztaságú monokristályos<br> szilícium.</p></div><br>
+
+  <div class="gepel-burok"><p id="szoveg6" class="typewriter">Feladat: Az RF jelek dekódolása<br> és az UID tárolása.</p></div>
+</div>
+
+
+
+<div class="monitor4">
+  <div class="szkenner-vonal"></div>
+  <hr style="width: 300px; margin-top: 230px; position: absolute; border-color: rgba(0, 240, 255, 0.5);">
+  <model-viewer src="images/NFCCHIP_ContactPlate.glb" auto-rotate rotation-per-second="60deg" exposure="0.6" style="border: none; width: 300px; height: 300px; top: -40px; position: absolute; filter: drop-shadow(10px 10px 20px rgba(0, 240, 255, 0.5));"></model-viewer>
+  
+  <div class="gepel-burok" style="position: absolute; top: 220px; left: 65px;">
+    <h2 id="monitorszoveg" class="typewriter" style="color: rgb(0, 238, 255); font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; ">Érintkezőlemez</h2>
+  </div>
+</div>
+
+<div class="leiras4" style="padding: 15px;">
+  <div style="text-align: center; margin-bottom: 10px;">
+    <div class="gepel-burok">
+      <h2 id="szoveg1" class="typewriter" style="color: rgba(0, 255, 255, 0.65); margin: 0;">Analizált elem</h2>
+    </div><br>
+    <div class="gepel-burok" style="margin-top: 5px;">
+      <h3 id="szoveg2" class="typewriter" style="color: white; margin: 0; letter-spacing: 1px;">Érintkezőlemez</h3>
+    </div>
+  </div>
+
+
+  <div class="gepel-burok"><p id="szoveg3" class="typewriter">Funkció: Fizikai elektromos kapcsolat</p></div>
+
+  <div class="gepel-burok"><p id="szoveg5" class="typewriter">Anyag: Korrózióálló aranyozott rézötvözet.</p></div><br>
+
+  <div class="gepel-burok"><p id="szoveg6" class="typewriter">Feladat: A chip és az antenna/olvasó<br> összekötése.</p></div>
+</div>
+
+
+
+    <h1 class="page-title">NFC Chip <br> Architekturája</h1>
+    <h2 class="page-subtitle">Interaktív felfedező modul</h2>
+    <div class="container">
+        <table>
+            <tr>
+        <td style="color: #333333;">Eszköz:</td> 
+        <td>NFC Chip</td>
+            </tr>
+            <tr>
+        <td style="color:#333333;">Funkció:</td> 
+        <td>Induktív energia- és adatátvitel</td>
+            </tr>
+            <tr>
+        <td style="color:#333333;">Anyag:</td> 
+        <td>Nagy tisztaságú réz (maratott fólia)</td>
+            </tr>
+            <tr>
+        <td style="color:#333333; ">Frekvencia:</td> 
+        <td>13,56 MHz</td>
+            </tr>
+</table></div>
+<div class="racsok"></div>
+
+        <div class="korok-viewport">
+          <div class="körök">
+            <div id="kör1"></div>
+            <div id="kör2"></div>
+            <div id="kör3"></div>
+            <div id="kör4"></div>
+            <div id="kör5"></div>
+            <div id="kör6"></div>
+            <div id="kör7"></div>
+            <div id="kör8"></div>
+            <div id="kör9"></div>
+            <div id="kör10"></div>
+            <div id="kör11"></div>
+            <div id="kör12"></div>
+            <div id="kör13"></div>
+            <div id="kör14"></div>
+            <div id="kör15"></div>
+            <div id="kör16"></div>
+            <div id="kör17"></div>
+            <div id="kör18"></div>
+            <div id="kör19"></div>
+            <div id="kör20"></div>
+            <div id="kör21"></div>
+  </div>
+</div>
+
+
+        <div class="measurement" aria-label="4 cm">
+            <svg viewBox="0 0 140 64" role="img" aria-hidden="true">
+                <path d="M0 48 H80 L108 12 H140" />
+                <text x="110" y="9">4cm</text>
+            </svg>
+        </div>
+
+        <button id="explodeButton" class="explode-button" onclick="gombmegjelenites()" type="button" aria-pressed="false" aria-expanded="false">
+            Analizálás
+        </button>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+<script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+</script>
+<script>
+function meretezKoroket() {
+  const korok = document.querySelector('.korok-viewport');
+  const scale = Math.max(0, Math.min(1, (window.innerWidth - 32) / 860));
+  korok.style.setProperty('--sphere-scale', scale.toFixed(3));
+}
+
+meretezKoroket();
+window.addEventListener('resize', meretezKoroket);
+
+function mindentElrejt() {
+  const osszesPanel = document.querySelectorAll('.monitor, .leiras, .monitor1, .leiras1, .monitor2, .leiras2, .monitor3, .leiras3, .monitor4, .leiras4');
+  osszesPanel.forEach(panel => {
+    panel.style.display = 'none';
+  });
+}
+
+function setAnalysisPanelOpen(isOpen) {
+  if (window.innerWidth > 700) {
+    return;
+  }
+
+  document.body.classList.toggle('analysis-panel-open', isOpen);
+  document.documentElement.classList.toggle('can-scroll', isOpen);
+  if (!isOpen) {
+    window.scrollTo(0, 0);
+  }
+}
+
+function kezelofelulet() {
+  const monitor = document.querySelector('.monitor');
+  const leiras = document.querySelector('.leiras');
+  const rejtveVolt = (monitor.style.display === 'none' || monitor.style.display === '');
+
+  mindentElrejt(); 
+
+  if (rejtveVolt) {
+    monitor.style.display = 'block';
+    leiras.style.display = 'block';
+  }
+  setAnalysisPanelOpen(rejtveVolt);
+}
+
+function kezelofelulet1() {
+  const monitor1 = document.querySelector('.monitor1');
+  const leiras1 = document.querySelector('.leiras1');
+  const rejtveVolt = (monitor1.style.display === 'none' || monitor1.style.display === '');
+
+  mindentElrejt();
+
+  if (rejtveVolt) {
+    monitor1.style.display = 'block';
+    leiras1.style.display = 'block';
+  }
+  setAnalysisPanelOpen(rejtveVolt);
+}
+
+function kezelofelulet2() {
+  const monitor2 = document.querySelector('.monitor2');
+  const leiras2 = document.querySelector('.leiras2');
+  const rejtveVolt = (monitor2.style.display === 'none' || monitor2.style.display === '');
+
+  mindentElrejt();
+
+  if (rejtveVolt) {
+    monitor2.style.display = 'block';
+    leiras2.style.display = 'block';
+  }
+  setAnalysisPanelOpen(rejtveVolt);
+}
+
+function kezelofelulet3() {
+  const monitor3 = document.querySelector('.monitor3');
+  const leiras3 = document.querySelector('.leiras3');
+  const rejtveVolt = (monitor3.style.display === 'none' || monitor3.style.display === '');
+
+  mindentElrejt();
+
+  if (rejtveVolt) {
+    monitor3.style.display = 'block';
+    leiras3.style.display = 'block';
+  }
+  setAnalysisPanelOpen(rejtveVolt);
+}
+
+function kezelofelulet4() {
+  const monitor4 = document.querySelector('.monitor4');
+  const leiras4 = document.querySelector('.leiras4');
+  const rejtveVolt = (monitor4.style.display === 'none' || monitor4.style.display === '');
+
+  mindentElrejt();
+
+  if (rejtveVolt) {
+    monitor4.style.display = 'block';
+    leiras4.style.display = 'block';
+  }
+  setAnalysisPanelOpen(rejtveVolt);
+}
+  function gombmegjelenites() {
+    const gombok = document.querySelector('.gombok');
+    const explodeButton = document.getElementById('explodeButton');
+    if (!gombok.classList.contains('is-open')) {
+      gombok.classList.add('is-open');
+      document.body.classList.add('parts-menu-open');
+      explodeButton.setAttribute('aria-expanded', 'true');
+    } else {
+      gombok.classList.remove('is-open');
+      document.body.classList.remove('parts-menu-open');
+      setAnalysisPanelOpen(false);
+      explodeButton.setAttribute('aria-expanded', 'false');
+      mindentElrejt();
+    }
+  }
+
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(window.innerWidth <= 700 ? 55 : 45, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(2.3, 2.8, 4);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.domElement.className = 'scene-canvas';
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 0.1, 0);
+controls.minDistance = 3.5;
+controls.maxDistance = 6;
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.update();
+
+renderer.domElement.addEventListener('pointerdown', (event) => {
+    if (window.innerWidth > 700) {
+        return;
+    }
+
+    const bounds = renderer.domElement.getBoundingClientRect();
+    const radius = Math.min(bounds.width, bounds.height) / 4;
+    const centerX = bounds.left + bounds.width / 2;
+    const centerY = bounds.top + bounds.height / 2;
+    const deltaX = event.clientX - centerX;
+    const deltaY = event.clientY - centerY;
+    controls.enableRotate = (deltaX * deltaX) + (deltaY * deltaY) <= radius * radius;
+}, true);
+
+renderer.domElement.addEventListener('pointerup', () => {
+    controls.enableRotate = true;
+}, true);
+
+renderer.domElement.addEventListener('pointercancel', () => {
+    controls.enableRotate = true;
+}, true);
+
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+const light1 = new THREE.DirectionalLight(0xffffff, 2.5);
+light1.position.set(5, 5, 5);
+scene.add(light1);
+
+const light2 = new THREE.DirectionalLight(0xffffff, 1.5);
+light2.position.set(-5, -5, -5);
+scene.add(light2);
+
+const light3 = new THREE.DirectionalLight(0xffffff, 1.5);
+light3.position.set(0, 5, -5);
+scene.add(light3);
+
+const loader = new GLTFLoader();
+
+let modelLayers = [];
+let updateModelScale = null;
+let animationProgress = 0;
+let isExploded = false;
+
+loader.load('images/NFCCHIPEGYBEN.glb', (gltf) => {
+    const model = gltf.scene;
+
+    const box = new THREE.Box3().setFromObject(model);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+
+    const maxDim = Math.max(size.x, size.y, size.z);
+    const basePosition = model.position.clone();
+
+    updateModelScale = () => {
+        const targetSize = window.innerWidth <= 700 ? 1.2 : 1.6;
+        const scale = targetSize / maxDim;
+        model.scale.setScalar(scale);
+        model.position.copy(basePosition).sub(center.clone().multiplyScalar(scale));
+        model.position.y += 0.25;
+        model.updateMatrixWorld(true);
+    };
+    updateModelScale();
+
+    const layerOrder = [
+        'Base_Layer',
+        'Substrate',
+        'Antenna_Coil.004',
+        'Silicon_Die.001',
+        'Contact_Plate'
+    ];
+    const normalizeName = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const centerIndex = (layerOrder.length - 1) / 2;
+    modelLayers = layerOrder.map((name, index) => {
+        const normalizedName = normalizeName(name);
+        let object;
+        model.traverse((child) => {
+            if (!object && normalizeName(child.name) === normalizedName) {
+                object = child;
+            }
+        });
+
+        if (!object) {
+            throw new Error(`A modellből hiányzik ez az alkatrész: ${name}`);
+        }
+
+        return {
+            object,
+            baseY: object.position.y,
+            offsetMultiplier: (index - centerIndex) * 0.4
+        };
+    });
+
+    scene.add(model);
+}, undefined, (error) => {
+    console.error('Hiba a modell betöltésekor:', error);
+});
+
+function animate() {
+    requestAnimationFrame(animate);
+
+    const targetProgress = isExploded ? 1 : 0;
+    animationProgress += (targetProgress - animationProgress) * 0.08;
+    if (Math.abs(targetProgress - animationProgress) < 0.001) {
+        animationProgress = targetProgress;
+    }
+
+    modelLayers.forEach((layer) => {
+        layer.object.position.y = layer.baseY + (layer.offsetMultiplier * animationProgress);
+    });
+
+    controls.update();
+    renderer.render(scene, camera);
+}
+
+animate();
+
+document.getElementById('explodeButton').addEventListener('click', (event) => {
+    isExploded = !isExploded;
+    event.currentTarget.textContent = isExploded ? 'Vége' : 'Analizálás';
+    event.currentTarget.setAttribute('aria-pressed', String(isExploded));
+});
+
+window.addEventListener('resize', () => {
+    if (updateModelScale) {
+        updateModelScale();
+    }
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.fov = window.innerWidth <= 700 ? 55 : 45;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</html>
