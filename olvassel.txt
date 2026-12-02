@@ -1,0 +1,17 @@
+NFC Chip Architektúrája - Interaktív 3D felfedező modul
+Készítette: Kiss Dávid (Mérnökinformatikus BSc, Nyíregyházi Egyetem, 2026)
+
+1. Felhasznált technológiák és verziók:
+- HTML5, CSS3, JavaScript (ES6+)
+- Three.js r160 (3D WebGL megjelenítés és GLTFLoader)
+- Blender 4.x (3D rétegmodellek készítése és exportálása .glb formátumba)
+
+2. A projekt mappaszerkezete:
+- index.html: A teljes webalkalmazás forráskódja (szerkezet, stílus, 3D logika).
+- images/: A 3D rétegmodellek (.glb fájlok) és a grafikai ikonok.
+
+3. Elindítás és futtatás:
+- Online elérés: Az alkalmazás közvetlenül megnyitható a https://nfcchip.netlify.app címen, vagy a mellékelt NFC-kártya okostelefonhoz érintésével.
+- Helyi (localhost) futtatás: A böngészők CORS biztonsági korlátozásai miatt a .glb 3D modellek betöltéséhez lokális webszerver szükséges (az index.html közvetlen fájlmegnyitása helyett):
+  a) Visual Studio Code "Live Server" bővítménnyel (jobb klikk az index.html fájlon -> Open with Live Server), VAGY
+  b) Parancssorból a gyökérmappában: python -m http.server 8000 (majd böngészőben: http://localhost:8000).
